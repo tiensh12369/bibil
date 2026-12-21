@@ -15,11 +15,18 @@ import { createDemoState } from '../data/seed';
 
 const STORAGE_KEY = 'bibil_app_state_v1';
 
+function getLocalDateString(date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 function createInitialCycle(cycleNumber = 1): Cycle {
   return {
     id: `cycle-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
     cycleNumber,
-    startDate: new Date().toISOString().slice(0, 10),
+    startDate: getLocalDateString(),
     phase: 'observe',
     isHighPerformanceWeek: false,
     trustCount: 0,
@@ -70,9 +77,11 @@ export function getCycleCurrentDay(cycle: Cycle): number {
   if (typeof cycle.simulatedDay === 'number') {
     return Math.min(14, Math.max(1, cycle.simulatedDay));
   }
-  const start = new Date(`${cycle.startDate}T00:00:00`);
+  const [sy, sm, sd] = cycle.startDate.split('-').map(Number);
+  const startMidnight = new Date(sy, (sm || 1) - 1, sd || 1);
   const now = new Date();
-  const diffDays = Math.floor((now.getTime() - start.getTime()) / (24 * 3600 * 1000)) + 1;
+  const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diffDays = Math.round((todayMidnight.getTime() - startMidnight.getTime()) / (24 * 3600 * 1000)) + 1;
   return Math.min(14, Math.max(1, diffDays));
 }
 
@@ -104,7 +113,14 @@ export function useBibilStore() {
   );
 
   const completeOnboarding = useCallback(() => {
-    setState((prev) => ({ ...prev, hasOnboarded: true }));
+    const today = getLocalDateString();
+    setState((prev) => ({
+      ...prev,
+      hasOnboarded: true,
+      cycles: prev.cycles.map((c) =>
+        c.id === prev.activeCycleId ? { ...c, startDate: today, simulatedDay: undefined } : c
+      ),
+    }));
   }, []);
 
   const addLog = useCallback(

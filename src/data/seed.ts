@@ -6,6 +6,9 @@ export function createDemoState(): AppState {
   const hour = 3600 * 1000;
   const day = 24 * hour;
 
+  const start = new Date(now - 6 * day);
+  const startDate = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, '0')}-${String(start.getDate()).padStart(2, '0')}`;
+
   return {
     hasOnboarded: true,
     activeCycleId: cycleId,
@@ -13,7 +16,7 @@ export function createDemoState(): AppState {
       {
         id: cycleId,
         cycleNumber: 1,
-        startDate: new Date(now - 6 * day).toISOString().slice(0, 10),
+        startDate,
         phase: 'observe',
         isHighPerformanceWeek: false,
         trustCount: 3,
