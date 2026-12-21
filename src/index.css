@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+      system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo',
+      'Noto Sans KR', sans-serif;
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* PC에서도 모바일 앱처럼 보이도록 얇고 은은한 커스텀 스크롤바 */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 162, 158, 0.35) transparent;
+}
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background-color: rgba(168, 162, 158, 0.35);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-button {
+  display: none;
+}
+
+/* 은은한 모닥불 일렁임 애니메이션 */
+@keyframes campfireFlicker {
+  0%, 100% {
+    transform: scaleY(1) scaleX(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scaleY(1.05) scaleX(0.97);
+    opacity: 1;
+  }
+}
+.campfire-flame {
+  transform-origin: 32px 48px;
+  animation: campfireFlicker 2.8s ease-in-out infinite;
+}
+.campfire-inner {
+  transform-origin: 32px 45px;
+  animation: campfireFlicker 2.1s ease-in-out infinite reverse;
+}
+
+/* 밤·침대용 따뜻한 모닥불 다크 모드 (data-theme="dark") */
+html[data-theme='dark'] body {
+  background-color: #141210;
+  color: #f5efe6;
+}
+html[data-theme='dark'] .bg-\[\#EFE9DF\] {
+  background-color: #141210 !important;
+}
+html[data-theme='dark'] .bg-\[\#FAF7F2\],
+html[data-theme='dark'] .bg-\[\#FAF7F2\]\/95 {
+  background-color: #1e1a17 !important;
+}
+html[data-theme='dark'] .bg-white,
+html[data-theme='dark'] .bg-white\/90 {
+  background-color: #28231f !important;
+}
+html[data-theme='dark'] .bg-\[\#F3EDE4\],
+html[data-theme='dark'] .bg-\[\#F3EDE4\]\/70,
+html[data-theme='dark'] .bg-\[\#F3EDE4\]\/80 {
+  background-color: #322b25 !important;
+}
+html[data-theme='dark'] .bg-\[\#EFE9DF\]\/95 {
+  background-color: rgba(40, 35, 31, 0.95) !important;
+}
+html[data-theme='dark'] .border-\[\#EDE6DC\],
+html[data-theme='dark'] .border-\[\#E7DDD0\],
+html[data-theme='dark'] .border-\[\#DFD5C7\],
+html[data-theme='dark'] .border-\[\#F3EDE4\] {
+  border-color: #3a322c !important;
+}
+html[data-theme='dark'] .text-\[\#292524\] {
+  color: #f5efe6 !important;
+}
+html[data-theme='dark'] .text-\[\#57534E\],
+html[data-theme='dark'] .text-\[\#44403C\],
+html[data-theme='dark'] .text-\[\#6B5E51\] {
+  color: #d6ccc0 !important;
+}
+html[data-theme='dark'] .text-\[\#78716C\],
+html[data-theme='dark'] .text-\[\#8C8277\] {
+  color: #a89f94 !important;
+}
+html[data-theme='dark'] .bg-\[\#E6EFE9\],
+html[data-theme='dark'] .bg-\[\#E6EFE9\]\/60 {
+  background-color: #21342c !important;
+}
+html[data-theme='dark'] .border-\[\#C5DDD0\] {
+  border-color: #2f4d40 !important;
+}
+html[data-theme='dark'] .text-\[\#35594A\],
+html[data-theme='dark'] .text-\[\#28483B\],
+html[data-theme='dark'] .text-\[\#1F3A2E\] {
+  color: #a7d7c0 !important;
+}
+html[data-theme='dark'] .bg-\[\#FDE68A\]\/60,
+html[data-theme='dark'] .bg-\[\#FDE68A\]\/70,
+html[data-theme='dark'] .bg-\[\#FEF3C7\],
+html[data-theme='dark'] .bg-\[\#FEF3C7\]\/60 {
+  background-color: #3b2d18 !important;
+}
+html[data-theme='dark'] .border-\[\#FDE68A\] {
+  border-color: #5c431f !important;
+}
+html[data-theme='dark'] .text-\[\#92400E\] {
+  color: #fcd34d !important;
+}
+html[data-theme='dark'] .bg-\[\#292524\] {
+  background-color: #c26d3a !important;
+}
+html[data-theme='dark'] .dark-fade-mask {
+  background: linear-gradient(to left, #1e1a17 25%, transparent 100%) !important;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 12px);
+}
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top, 0px), 8px);
+}
