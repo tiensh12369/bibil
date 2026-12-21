@@ -14,6 +14,7 @@ interface ObserveViewProps {
   onEditLog: (log: ObservationLog) => void;
   onDeleteLog: (id: string) => void;
   onUpdateQuickChips: (chips: string[]) => void;
+  onRestartDay1: () => void;
   onOpenPlanWizard: () => void;
 }
 
@@ -37,12 +38,15 @@ export const ObserveView: React.FC<ObserveViewProps> = ({
   onEditLog,
   onDeleteLog,
   onUpdateQuickChips,
+  onRestartDay1,
   onOpenPlanWizard,
 }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [bannerDismissed, setBannerDismissed] = useState(false);
+  const [restartPromptDismissed, setRestartPromptDismissed] = useState(false);
   const todayLogs = logs.filter((l) => l.dayNumber === currentDay);
   const showBanner = currentDay >= 7 && !bannerDismissed;
+  const showRestartDay1Prompt = currentDay >= 2 && logs.length === 0 && !restartPromptDismissed;
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -82,6 +86,35 @@ export const ObserveView: React.FC<ObserveViewProps> = ({
 
       {/* 중앙 채팅형 타임라인 */}
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
+        {showRestartDay1Prompt && (
+          <div className="rounded-2xl bg-white border border-[#DFD5C7] p-4 space-y-2.5 shadow-[0_1px_2px_rgba(41,37,36,0.03)]">
+            <div className="space-y-1">
+              <p className="text-xs font-bold text-[#292524]">
+                아직 첫 기록이 없어요. 오늘을 Day 1로 시작할까요?
+              </p>
+              <p className="text-[11px] leading-relaxed text-[#78716C]">
+                아무것도 안 적은 날도 괜찮은 데이터지만, 오늘부터 새로 1일차로 시작하셔도 좋아요.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={onRestartDay1}
+                className="py-2 rounded-xl bg-[#C26D3A] text-white text-xs font-semibold active:scale-[0.99]"
+              >
+                오늘을 Day 1로 시작
+              </button>
+              <button
+                type="button"
+                onClick={() => setRestartPromptDismissed(true)}
+                className="py-2 rounded-xl bg-[#F3EDE4] text-[#57534E] text-xs font-medium active:bg-[#E7DDD0]"
+              >
+                Day {currentDay}로 이어가기
+              </button>
+            </div>
+          </div>
+        )}
+
         {showBanner && (
           <div className="rounded-2xl bg-[#E6EFE9] border border-[#C5DDD0] p-4 flex items-center justify-between gap-2.5">
             <div className="min-w-0">

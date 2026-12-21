@@ -170,6 +170,10 @@ export function App() {
         onUpdateQuickChips={(customQuickChips) =>
           store.updateSettings({ customQuickChips })
         }
+        onRestartDay1={() => {
+          store.restartObserveFromToday();
+          showToast('오늘을 Day 1로 새로 시작했어요!');
+        }}
         onOpenPlanWizard={() => store.setCyclePhase('plan')}
       />
     );

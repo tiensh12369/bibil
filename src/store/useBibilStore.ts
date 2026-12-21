@@ -123,6 +123,18 @@ export function useBibilStore() {
     }));
   }, []);
 
+  const restartObserveFromToday = useCallback(() => {
+    const today = getLocalDateString();
+    setState((prev) => ({
+      ...prev,
+      cycles: prev.cycles.map((c) =>
+        c.id === activeCycle.id
+          ? { ...c, startDate: today, phase: 'observe', simulatedDay: undefined }
+          : c
+      ),
+    }));
+  }, [activeCycle.id]);
+
   const addLog = useCallback(
     (input: {
       rawText: string;
@@ -438,6 +450,7 @@ export function useBibilStore() {
     activeLogs,
     activePromises,
     completeOnboarding,
+    restartObserveFromToday,
     addLog,
     updateLog,
     deleteLog,
