@@ -1,12 +1,12 @@
-const CACHE_NAME = 'bibil-pwa-v2';
+const CACHE_NAME = 'bibil-pwa-v3';
 const CORE_ASSETS = [
-  '/',
-  '/index.html',
-  '/manifest.webmanifest',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/apple-touch-icon.png',
-  '/icon.svg',
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon-192.png',
+  './icon-512.png',
+  './apple-touch-icon.png',
+  './icon.svg',
 ];
 
 self.addEventListener('install', (event) => {
@@ -31,7 +31,6 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Network-first with offline cache fallback
   event.respondWith(
     fetch(event.request)
       .then((response) => {
@@ -42,7 +41,7 @@ self.addEventListener('fetch', (event) => {
         return response;
       })
       .catch(() =>
-        caches.match(event.request).then((cached) => cached || caches.match('/index.html'))
+        caches.match(event.request).then((cached) => cached || caches.match('./index.html'))
       )
   );
 });
